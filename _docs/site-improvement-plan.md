@@ -1,0 +1,135 @@
+# Portfolio site: UX/UI and frontend analysis and plan
+
+Audit date: 29 December 2026. Scope: `index.html` (ten hash-routed views) and `not-on-my-cv/`, checked at 1440px and 390px.
+
+This folder starts with an underscore so GitHub Pages does not publish it on the site. It is still visible in the repository.
+
+## The misconception: "the site needs a redesign"
+
+It does not. The burgundy and rose palette, the Instrument Serif headlines, the roman-numeral chapters and the oversized name hero already deliver the intended direction: refined editorial with a controlled amount of surprise. What holds the site back is accumulation. Ten design iterations are stacked on top of each other, and the strongest proof of the work is not yet on the page.
+
+Every change below stays inside the current look.
+
+## Does a hiring manager get the message in ten seconds?
+
+On desktop, yes: name, three disciplines, three employers and one call to action.
+
+On a phone, less so:
+
+- The portrait covers the last letter of the first name, so the hero reads "TAMM EDRI".
+- The navigation wraps to two rows plus a boxed button before any content.
+- "Perspective" leads to About and "Experience" leads to the CV, so visitors have to guess.
+
+## Why did it feel heavy before anyone read a word?
+
+| Measure | Before | After phase 1 |
+|---|---|---|
+| First-load transfer (page, images) | 2.03 MB | 0.38 MB |
+| Hero portrait | 369 KB JPEG | 65 KB WebP |
+| Text elements under 12px, home page | 144 | 0 |
+| Name wordmark font on phones | system fallback | bundled display face |
+
+The main cause was that images inside hidden views were fetched on first load. They now load when their view is opened.
+
+## Does the home page prove the work, or describe it?
+
+Mostly describes.
+
+- **Length:** about 12,000px on desktop and 14,400px on mobile, with 26 accordions and 50 links.
+- **Missing photos:** four of the six flagship stories show a diagram card where a photo should be, and 13 of the 21 projects have no image at all.
+- **Repetition:** "The practice", "Working philosophy" and "Field notes" make the same point three times.
+
+Photos are the largest single improvement available, and they are a content task: each image needs to be chosen and rights-cleared before it goes on a public site.
+
+## Why do inner pages look like a different site?
+
+The stylesheet is ten layers deep.
+
+| Measure | Now | Target |
+|---|---|---|
+| CSS size, in separate style blocks | 93 KB in 13 | under 40 KB in 1 file |
+| Distinct breakpoints | 36 | 3 |
+| Distinct colours | 119 | about 12 tokens |
+| Classes never used in markup | 60 of 276 | 0 |
+| Leftover Georgia declarations | 35 | 0 |
+
+The leftovers are why About and The Feed Edit render bold Georgia headings while the home page uses Instrument Serif.
+
+## Where do case studies lose the reader?
+
+- On mobile the "Selected work" sidebar lands above the hero image.
+- One case study shows the same photo twice: as the hero and as the video poster.
+- The library filters take about 760px on mobile before the first project.
+- 12 of the 13 recommendations are screenshots of text, hard to read on a phone and invisible to screen readers and search.
+- The case-study template covers need, contribution, collaborators and result. It has no closing "proof" block (photo set, artefact or quote).
+
+## What was breaking quietly?
+
+Fixed in phase 1:
+
+- The back button lost the visitor's scroll position.
+- Unknown or outdated links silently showed the project library.
+- There was no favicon.
+- One job title was written two ways across the site.
+- 45 of 67 controls were under 44px tall on mobile.
+
+Still open:
+
+- Hash routing gives every project the same link preview and a single indexable URL.
+- Images have no width and height attributes, so pages shift as they load.
+
+What already worked: text contrast passes on the home page, a skip link and visible focus rings exist, and no unverified figures are published.
+
+## The plan
+
+### Phase 0: safety (done on this branch)
+
+- Removed the `reference/` working files from the published tree.
+- Still needed from the repository owner: the files remain in the public repository's history. Either make the repository private, or rewrite history and treat the contents as already exposed.
+
+### Phase 1: invisible fixes (done on this branch)
+
+- Lazy-load images in hidden and below-fold views.
+- Serve the hero portrait as WebP and preload it.
+- Bundle a display face so the name wordmark looks the same on phones.
+- Raise all text to a 12px minimum.
+- Extend tap areas to 44px without changing the visual size of links.
+- Restore scroll position on back and forward.
+- Add a not-found view for unknown links.
+- Add a favicon.
+- Use one job title consistently, and reword one defensive line on The Feed Edit.
+
+### Phase 2: edit the home page to about 60% of its length
+
+- Merge "The practice", "Working philosophy" and "Field notes" into one section.
+- Show four or five flagship stories; move the rest behind one link per collection.
+- Remove duplicate links to the same destination within one screen.
+
+### Phase 3: put photos on the flagship stories
+
+- Pick five to eight rights-cleared images per flagship.
+- Replace diagram cards with photos; keep one diagram per story as a secondary element.
+- Depends on the site owner for image selection and permissions.
+
+### Phase 4: case-study and library template
+
+- Move the "Selected work" sidebar below the content on mobile.
+- Add a proof block and a "next flagship" footer to each case study.
+- Collapse library filters behind one control on mobile.
+- Give photo-less projects one consistent cover style.
+
+### Phase 5: mobile header and hero
+
+- Single-row header with a menu.
+- Keep the full name visible beside or above the portrait.
+- Rename "Perspective" to "About" and "Experience" to "CV".
+
+### Phase 6: consolidate the design system
+
+- One set of colour, type and spacing tokens; three breakpoints.
+- Split CSS, JavaScript and content data into separate files.
+- Render recommendations as text, with the original screenshot on demand.
+- Add image dimensions to stop layout shift.
+- Optional: real per-project URLs so shared links get their own preview.
+
+Phases 0, 1 and 6 change nothing a visitor would call design. Phases 2 to 5 stay inside the current look.
