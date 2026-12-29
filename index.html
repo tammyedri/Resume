@@ -592,7 +592,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .v7-snapshot-grid a{grid-template-columns:minmax(118px,auto) minmax(0,1fr)}
 }
 </style>
-</head><body><div class="v7-reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main-content">Skip to content</a><div class="shell"><header class="site-head"><a aria-label="Tammy Edri home" class="logo" href="#home">Tammy Edri<span>.</span></a><nav aria-label="Main navigation" class="main-nav"><a href="#selected-work" data-nav="work">Work</a><a href="#perspective" data-nav="about">Perspective</a><a href="#experience-chapter" data-nav="resume">Experience</a><a class="v8-game-nav" href="not-on-my-cv/">Play ↗</a><a class="nav-contact" href="#contact" data-nav="contact">Let’s talk ↗</a></nav></header>
+<style>
+/* Phase 4 — case-study template and library filters. */
+.case-video{margin-top:0}.case-video video{background:var(--soft)}
+.case-proof{margin-top:clamp(34px,5vw,60px);padding:clamp(22px,3.4vw,40px) 0;border-block:1px solid var(--line)}
+.case-proof blockquote{font:italic 400 clamp(26px,3.3vw,44px)/1.14 var(--display);margin:12px 0 18px;max-width:26ch;color:var(--ink)}
+.case-proof p{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0;font-size:14px;color:var(--muted)}
+.case-proof p strong{color:var(--burg)}.case-proof p .textlink{margin-left:auto}
+.p4-filter-toggle{display:none}
+.proj-image.ed-type-cover~.proj-inner .ed-project-kind{display:none}
+@media(max-width:700px){
+ .case-spread{display:flex;flex-direction:column}
+ .case-spread .case-header{display:contents}
+ .case-spread .case-header>header{margin-bottom:26px}
+ .case-spread .case-contents{order:90;margin-top:34px;align-self:stretch}
+ .case-spread .v2-case-nav{order:80}.case-spread .case-end{order:95}
+ .case-proof p .textlink{margin-left:0}
+ .p4-filter-toggle{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:650;font-size:14px;padding:10px 14px;border-radius:0}
+ .p4-filter-toggle b{color:var(--burg);font-size:20px;font-weight:400}
+ .p4-filter-body{display:none;padding-top:14px}
+ .v2-filter-panel.is-open .p4-filter-body{display:block}
+ .v2-filter-panel #v2-count{margin:12px 0 4px}
+}
+/* Phase 5 — the full name stays readable on a phone: the wordmark closes up above the portrait. */
+@media(max-width:620px){
+ .v5-stage{grid-template-rows:calc(clamp(275px,80vw,420px) + 27vw + 8px) auto auto}
+ .v5-wordmark{width:137%;left:-18.5%;top:14px}
+ .v5-wordmark .v5-first{transform:translateX(195px)}.v5-wordmark .v5-last{transform:translateX(-195px)}
+ .v5-portrait{top:calc(27vw + 2px)}
+}
+</style>
+</head><body><div class="v7-reading-progress" aria-hidden="true"></div><a class="skip-link" href="#main-content">Skip to content</a><div class="shell"><header class="site-head"><a aria-label="Tammy Edri home" class="logo" href="#home">Tammy Edri<span>.</span></a><nav aria-label="Main navigation" class="main-nav"><a href="#selected-work" data-nav="work">Work</a><a href="#about" data-nav="about">About</a><a href="#resume" data-nav="resume">CV</a><a class="v8-game-nav" href="not-on-my-cv/">Play ↗</a><a class="nav-contact" href="#contact" data-nav="contact">Let’s talk ↗</a></nav></header>
 <main id="main-content" tabindex="-1">
 <section class="page" id="view-home">
 <section class="ed-intro v5-intro" aria-labelledby="ed-name">
@@ -629,7 +659,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  <div id="v10-home-featured" class="v10-featured-grid"></div>
 </div>
 </section>
-<section class="page" id="view-work"><div class="view-head v2-work-head"><span class="eyebrow">THE PROJECT LIBRARY</span><h1>Find the <em>work.</em></h1><p>Explore by expertise, company or keyword. Each project tells a different part of the story.</p></div><div class="v2-filter-panel"><div id="v2-filters" role="group" aria-label="Filter projects by expertise"></div><div class="v2-filter-inputs"><label>Company<select id="v2-company"><option value="">All companies</option></select></label><label>Search projects<input id="v2-search" type="search" placeholder="e.g. campus, Wolt, photography"></label><button type="button" id="v2-reset">Clear filters</button></div><p id="v2-count" role="status"></p></div><div class="project-list" id="all-projects"></div>
+<section class="page" id="view-work"><div class="view-head v2-work-head"><span class="eyebrow">THE PROJECT LIBRARY</span><h1>Find the <em>work.</em></h1><p>Explore by expertise, company or keyword. Each project tells a different part of the story.</p></div><div class="v2-filter-panel"><button type="button" id="p4-filter-toggle" class="p4-filter-toggle" aria-expanded="false" aria-controls="p4-filter-body"><span>Filter &amp; search</span><b aria-hidden="true">+</b></button><div id="p4-filter-body" class="p4-filter-body"><div id="v2-filters" role="group" aria-label="Filter projects by expertise"></div><div class="v2-filter-inputs"><label>Company<select id="v2-company"><option value="">All companies</option></select></label><label>Search projects<input id="v2-search" type="search" placeholder="e.g. campus, Wolt, photography"></label><button type="button" id="v2-reset">Clear filters</button></div></div><p id="v2-count" role="status"></p></div><div class="project-list" id="all-projects"></div>
 <aside class="v8-library-game"><div><span class="ed-kicker">PERSONAL BRAND / INTERACTIVE PROJECT</span><h2>Not on my CV.</h2><p>A self-initiated, six-question introduction built to bring the person behind the CV to life.</p></div><a class="textlink" href="not-on-my-cv/">Play the game ↗</a></aside><div class="v9-social-work-cta"><div><span class="eyebrow">THE FEED EDIT</span><h2>Organic social, up close.</h2><p>See six actual feed screenshots — two from each account — with a clear explanation of my involvement.</p></div><a href="#social" class="v9-cta-link">View the feed portfolio <span aria-hidden="true">↗</span></a></div></section>
 <section class="page" id="view-category"><div id="category-content"></div></section>
 <section class="page" id="view-project"><div id="project-content"></div></section>
@@ -702,7 +732,8 @@ function renderCopy(){
  qa('a[data-social="linkedin"]').forEach(a=>a.href=f.linkedin);
 }
 function categoryCard(id){const c=CAT[id];return `<a class="cat-card" href="#category/${esc(id)}" aria-label="View ${esc(c.label)} projects"><img loading="lazy" src="${esc(src(c.img))}" alt="${esc(c.label)} project photograph"><span class="idx">${esc(c.n)}</span><div class="content"><h3>${esc(c.label)}</h3><p>${esc(c.sub)}</p><span class="arrow" aria-hidden="true">↗</span></div></a>`}
-const featuredIds=['arcade','wolt-event','wolt-hiring','wolt-careers','neo-pop','wolt-shoot'];
+const featuredIds=['arcade','wolt-event','wolt-hiring','wolt-careers','neo-pop'];
+const proofByProject={arcade:'mor','wolt-hiring':'marie'};
 const neoRelatedIds=['neo-shoot','neo-social','neo-packaging','neo-merchandising'];
 function projectImage(key,alt,sizes,priority=false){
  const widths=SITE_DATA.imageWidths[key];
@@ -712,10 +743,10 @@ function projectImage(key,alt,sizes,priority=false){
 const v2Tags={'wolt-channel-optimization':['recruitment','digital'],'yozmot-community':['events','brand'],'neo-packaging':['brand','digital'],'neo-merchandising':['events','brand'],arcade:['events','recruitment'],campus:['events','recruitment'],'wolt-event':['events','recruitment'],'neo-pop':['events','brand'],exam:['events','recruitment'],employer:['recruitment','brand'],'wolt-awareness':['recruitment','digital'],studio:['production'],'neo-shoot':['production','brand'],'wolt-shoot':['production','recruitment'],'wolt-careers':['digital','recruitment'],virtual:['digital','brand'],'neo-social':['digital','brand'],'wolt-toolkit':['digital','recruitment'],'wolt-hiring':['recruitment','digital'],'intel-slides':['events','recruitment'],'wolt-mobility':['recruitment','brand']};
 const v2Options=[['all','All projects'],['recruitment','Recruitment marketing'],['events','Events & activations'],['production','Creative production'],['digital','Digital & content'],['brand','Brand experience']];let v2Filter='all';
 function v2RenderProjects(){const company=q('#v2-company').value,term=q('#v2-search').value.trim().toLowerCase();const visible=PROJECTS.filter(p=>(v2Filter==='all'||(v2Tags[p.id]||[p.category]).includes(v2Filter))&&(!company||p.company===company)&&(!term||[p.title,p.company,p.kind,p.short,p.date,p.proof].join(' ').toLowerCase().includes(term)));q('#all-projects').innerHTML=visible.length?visible.map(p=>projectCard(p)).join(''):'<p class="v2-empty">No projects match. Try a different keyword or clear your filters.</p>';qa('[data-v2-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v2Filter===v2Filter)));textAt('#v2-count',visible.length+' of '+PROJECTS.length+' projects');observeV2()}
-function v2SetupFilters(){q('#v2-filters').innerHTML=v2Options.map(([id,label])=>'<button type="button" data-v2-filter="'+esc(id)+'" aria-pressed="'+(id===v2Filter)+'">'+esc(label)+'</button>').join('');q('#v2-company').innerHTML='<option value="">All companies</option>'+[...new Set(PROJECTS.map(p=>p.company))].sort().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');q('#v2-filters').addEventListener('click',e=>{const b=e.target.closest('[data-v2-filter]');if(b){v2Filter=b.dataset.v2Filter;v2RenderProjects()}});q('#v2-company').addEventListener('change',v2RenderProjects);q('#v2-search').addEventListener('input',v2RenderProjects);q('#v2-reset').addEventListener('click',()=>{v2Filter='all';q('#v2-company').value='';q('#v2-search').value='';v2RenderProjects()});v2RenderProjects()}
+function v2SetupFilters(){const ft=q('#p4-filter-toggle');if(ft&&!ft.dataset.ready){ft.dataset.ready='1';ft.addEventListener('click',()=>{const open=ft.getAttribute('aria-expanded')!=='true';ft.setAttribute('aria-expanded',String(open));q('.v2-filter-panel').classList.toggle('is-open',open);ft.querySelector('b').textContent=open?'–':'+'})}q('#v2-filters').innerHTML=v2Options.map(([id,label])=>'<button type="button" data-v2-filter="'+esc(id)+'" aria-pressed="'+(id===v2Filter)+'">'+esc(label)+'</button>').join('');q('#v2-company').innerHTML='<option value="">All companies</option>'+[...new Set(PROJECTS.map(p=>p.company))].sort().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');q('#v2-filters').addEventListener('click',e=>{const b=e.target.closest('[data-v2-filter]');if(b){v2Filter=b.dataset.v2Filter;v2RenderProjects()}});q('#v2-company').addEventListener('change',v2RenderProjects);q('#v2-search').addEventListener('input',v2RenderProjects);q('#v2-reset').addEventListener('click',()=>{v2Filter='all';q('#v2-company').value='';q('#v2-search').value='';v2RenderProjects()});v2RenderProjects()}
 function projectCard(p,showRole=false){
  const key=p.img||(p.gallery||[]).find(k=>src(k));const labels=(p.steps||[]).slice(0,4).map(([label])=>label);const flow=labels.length?'<div class="v2-cover-flow">'+labels.map((label,i)=>'<span><b>'+String(i+1).padStart(2,'0')+'</b> '+esc(label)+'</span>').join('')+'</div>':'<div class="v2-cover-type">'+esc(p.kind)+'</div>';
- const photo=key&&src(key)?'<div class="proj-image">'+projectImage(key,p.visual||p.company+' project visual','(max-width: 620px) 90vw, 50vw')+'</div>':'<div class="proj-image ed-type-cover"><span>'+esc(p.company)+' / '+esc(p.date||'')+'</span><strong>'+esc(p.diagramTitle||p.title)+'</strong>'+flow+'<div class="ed-cover-stripes" aria-hidden="true"></div></div>';
+ const photo=key&&src(key)?'<div class="proj-image">'+projectImage(key,p.visual||p.company+' project visual','(max-width: 620px) 90vw, 50vw')+'</div>':'<div class="proj-image ed-type-cover"><span>'+esc(p.company)+' / '+esc(p.date||'')+'</span><strong>'+esc(p.diagramTitle||p.kind)+'</strong>'+(labels.length?flow:'')+'<div class="ed-cover-stripes" aria-hidden="true"></div></div>';
  return `<a class="proj" href="#project/${encodeURIComponent(p.id)}">${photo}<div class="proj-inner">
   <span class="company">${esc(p.company)} · ${esc(p.date||"")}</span><span class="ed-project-kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3>
   <p>${esc(p.short)}</p>${showRole&&p.proof?`<p class="v2-role"><strong>My role:</strong> ${esc(p.proof)}</p>`:''}<span class="more">Explore project <span aria-hidden="true">↗</span></span></div></a>`;
@@ -747,7 +778,7 @@ function detailBlock(label,contents){
 }
 function detail(p){
  const idx=PROJECTS.findIndex(item=>item.id===p.id),next=PROJECTS[(idx+1)%PROJECTS.length],prev=PROJECTS[(idx+PROJECTS.length-1)%PROJECTS.length];
- const cover=p.img&&src(p.img)?`<figure class="case-image">${projectImage(p.img,p.visual||p.company+' project photograph','(max-width: 760px) 90vw, 900px',true)}${p.visual?`<figcaption>${esc(p.visual)}</figcaption>`:''}</figure>`:'';
+ const cover=p.img&&src(p.img)&&!p.reel?`<figure class="case-image">${projectImage(p.img,p.visual||p.company+' project photograph','(max-width: 760px) 90vw, 900px',true)}${p.visual?`<figcaption>${esc(p.visual)}</figcaption>`:''}</figure>`:'';
  const blocks=[detailBlock('01 / The opportunity',p.challenge),detailBlock('02 / The approach',p.idea||p.short),detailBlock('03 / My contribution',p.myRole||p.proof),detailBlock('04 / The result',p.outcome),detailBlock('Collaborators',p.collaborators)].join('');
  const gallery=(p.gallery||[]).filter(key=>src(key)).map(key=>{
   const caption=p.captions?.[key];
@@ -757,15 +788,19 @@ function detail(p){
  const contents=`<nav class="case-contents" aria-label="Featured case studies"><h2>Selected work</h2>${featured.map(project=>`<a href="#project/${encodeURIComponent(project.id)}"${project.id===p.id?' aria-current="page"':''}><span>${esc(project.company)}</span>${esc(project.title)}</a>`).join('')}</nav>`;
  const flow=p.steps?`<section class="case-flow"><h2>${esc(p.diagramTitle)}</h2><p>${esc(p.diagramCaption)}</p><div>${p.steps.map(([label,copy])=>`<details><summary>${esc(label)}</summary><p>${esc(copy)}</p></details>`).join('')}</div></section>`:'';
  const video=p.reel?`<figure class="case-video"><video controls playsinline preload="none" poster="${esc(src(p.img))}" aria-label="${esc(p.reelCaption)}"><source src="assets/${esc(p.reel)}.mp4" type="video/mp4"></video><figcaption>${esc(p.reelCaption)}</figcaption></figure>`:'';
+ const rec=(SITE_DATA.recommendations||[]).find(r=>r.id===proofByProject[p.id]);
+ const proof=rec?`<section class="case-proof" aria-label="Recommendation"><span class="eyebrow">IN THEIR WORDS</span><blockquote>“${esc(rec.quote)}”</blockquote><p><strong>${esc(rec.name)}</strong><span>${esc(rec.role)}</span><a class="textlink" href="#recommendations/${esc(rec.id)}">Read the full recommendation ↗</a></p></section>`:'';
+ const flagIdx=featuredIds.indexOf(p.id),isFlag=flagIdx>-1;
+ const navPrev=isFlag?PROJECTS.find(x=>x.id===featuredIds[(flagIdx+featuredIds.length-1)%featuredIds.length]):prev,navNext=isFlag?PROJECTS.find(x=>x.id===featuredIds[(flagIdx+1)%featuredIds.length]):next;
  const related=p.id==='neo-pop'?neoRelatedIds.map(id=>PROJECTS.find(project=>project.id===id)).filter(Boolean):[];
  const relatedWork=related.length?`<section class="related-work"><h2>More from Neo Funwear</h2><ul>${related.map(project=>`<li><a class="textlink" href="#project/${encodeURIComponent(project.id)}">${esc(project.title)}</a></li>`).join('')}</ul></section>`:'';
  return `<article class="detail case-spread">
   <div class="case-header"><header><a href="#work" class="crumb">← Project library</a><p class="eyebrow">${esc(p.company)} / ${esc(p.kind)} · ${esc(p.date||"")}</p><h1>${esc(p.title)}</h1><p class="lede">${esc(p.short)}</p>
   ${p.audience?`<p class="case-fact"><strong>Audience</strong> ${esc(p.audience)}</p>`:''}
   ${p.myRole?`<p class="case-fact"><strong>My contribution</strong> ${esc(p.proof||p.myRole)}</p>`:''}</header>${contents}</div>
-  ${cover}<div class="case-blocks">${blocks}</div>${flow}${video}
+  ${cover}${video}<div class="case-blocks">${blocks}</div>${flow}${proof}
   ${gallery?`<section class="case-photos"><h2>Project details</h2><div class="detail-gallery">${gallery}</div></section>`:''}${relatedWork}
-  <nav class="v2-case-nav" aria-label="Browse adjacent projects"><a href="#project/${encodeURIComponent(prev.id)}"><span>← PREVIOUS PROJECT</span><strong>${esc(prev.title)}</strong></a><a href="#project/${encodeURIComponent(next.id)}"><span>NEXT PROJECT →</span><strong>${esc(next.title)}</strong></a></nav><p class="case-end"><a href="#work" class="textlink">Browse all projects</a> · <a href="#contact" class="textlink">Let’s talk about the work ↗</a></p>
+  <nav class="v2-case-nav" aria-label="${isFlag?'Browse case studies':'Browse adjacent projects'}"><a href="#project/${encodeURIComponent(navPrev.id)}"><span>← PREVIOUS ${isFlag?'CASE STUDY':'PROJECT'}</span><strong>${esc(navPrev.title)}</strong></a><a href="#project/${encodeURIComponent(navNext.id)}"><span>NEXT ${isFlag?'CASE STUDY':'PROJECT'} →</span><strong>${esc(navNext.title)}</strong></a></nav><p class="case-end"><a href="#work" class="textlink">Browse all projects</a> · <a href="#contact" class="textlink">Let’s talk about the work ↗</a></p>
  </article>`;
 }
 

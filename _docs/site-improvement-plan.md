@@ -115,18 +115,21 @@ What already worked: text contrast passes on the home page, a skip link and visi
 - Replace diagram cards with photos; keep one diagram per story as a secondary element.
 - Depends on the site owner for image selection and permissions.
 
-### Phase 4: case-study and library template
+### Phase 4: case-study and library template (done on this branch)
 
-- Move the "Selected work" sidebar below the content on mobile.
-- Add a proof block and a "next flagship" footer to each case study.
-- Collapse library filters behind one control on mobile.
-- Give photo-less projects one consistent cover style.
+- On mobile the "Selected work" list now sits after the story, not above the hero image.
+- A case study with a video shows the video once at the top, without repeating the same photo.
+- Two case studies end with a proof block: a quoted recommendation and a link to the full text.
+- Flagship pages step to the previous and next flagship; other projects keep library order.
+- Library filters collapse behind one "Filter & search" control on mobile.
+- Photo-less library covers show the project type in place of a repeated title.
+- Still open: a proof block for the other three flagships, which needs a quote, artefact or photo set for each.
 
-### Phase 5: mobile header and hero
+### Phase 5: mobile header and hero (done on this branch)
 
-- Single-row header with a menu.
-- Keep the full name visible beside or above the portrait.
-- Rename "Perspective" to "About" and "Experience" to "CV".
+- The full name is readable on a phone: the wordmark closes up above the portrait.
+- The header fits one row on a phone without a menu button, because it now has four items.
+- "Perspective" is now "About" and opens the About page; "Experience" is now "CV" and opens the CV page.
 
 ### Phase 6: consolidate the design system
 
