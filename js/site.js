@@ -229,6 +229,7 @@ q('#v10-rec-filters').addEventListener('click',event=>{
  q('[data-v10-filter][aria-pressed="true"]').focus();
 });
 refreshSite();
+document.documentElement.classList.remove('is-booting');
 function v7UpdateScroll(){
  const bar=q('.v7-reading-progress');const el=document.documentElement;if(bar&&el){const max=el.scrollHeight-el.clientHeight;bar.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,window.scrollY/max)):0)+')'}
  if(!q('#view-home').classList.contains('is-active')||location.hash==='#contact')return;

@@ -131,12 +131,18 @@ What already worked: text contrast passes on the home page, a skip link and visi
 - The header fits one row on a phone without a menu button, because it now has four items.
 - "Perspective" is now "About" and opens the About page; "Experience" is now "CV" and opens the CV page.
 
-### Phase 6: consolidate the design system
+### Phase 6: consolidate the design system (done on this branch)
 
-- One set of colour, type and spacing tokens; three breakpoints.
-- Split CSS, JavaScript and content data into separate files.
-- Render recommendations as text, with the original screenshot on demand.
-- Add image dimensions to stop layout shift.
-- Optional: real per-project URLs so shared links get their own preview.
+- Styles, script and content data live in `css/site.css`, `js/site.js` and `js/data.js`; `index.html` is markup only.
+- One token block of 13 variables replaces seven overlapping ones.
+- 229 unused style rules are gone; the stylesheet went from 99 KB to 70 KB.
+- Distinct literal colours went from 102 to 36; near-duplicates now use a token.
+- Every heading uses the display serif and all other text the body sans; bold Georgia and Arial fallbacks are gone.
+- Low-contrast blue labels left from an older palette use burgundy.
+- Every photo carries its width and height; layout shift on load and scroll measures 0.003.
+- All three LinkedIn recommendations are text; the original screenshot opens on demand.
+- Breakpoints went from 14 widths to 11. Reaching three needs a per-component redesign, so it stays open.
+- Fixed in passing: the home hero overflowed sideways between 621 and 750 px wide.
+- Not done: real per-project URLs, which need a build step or one HTML file per project.
 
-Phases 0, 1 and 6 change nothing a visitor would call design. Phases 2 to 5 stay inside the current look.
+Phases 0 and 1 change nothing a visitor would call design. Phase 6 changes two things a visitor can see: stray headings now match the rest of the type, and blue labels became burgundy. Phases 2 to 5 stay inside the current look.

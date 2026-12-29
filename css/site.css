@@ -14,6 +14,8 @@
  --body:"DM Sans",Arial,sans-serif;
  --v6-space:clamp(86px,10vw,150px);
 }
+/* The router picks the view before anything is shown, so no view flashes on load. */
+.is-booting body{visibility:hidden}
 
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:white;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}button,a{font:inherit}a{text-decoration:none;color:inherit}button{cursor:pointer}img{max-width:100%;height:auto}.shell{max-width:1500px;padding:0 clamp(24px,4.6vw,78px);margin:auto}
 :focus-visible{outline:3px solid var(--burg);outline-offset:4px}.tiny{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}.serif{font-weight:400;font-family:var(--display)}.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--burg);text-transform:uppercase;font-weight:800}
@@ -26,7 +28,7 @@
 .about-hero{padding:72px 0 50px;display:grid;grid-template-columns:1.25fr .75fr;gap:85px;align-items:center}.about-hero img{width:100%;height:520px;border-radius:17px;object-fit:cover}.text-section{padding:35px 0;max-width:860px}.text-section h2{font:400 38px var(--display);color:var(--burg);margin:0 0 18px}.skills3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:32px 0 65px}.skill{background:var(--soft);padding:28px;border-radius:12px}.skill h3{color:var(--burg);font:400 28px var(--display);margin:0 0 14px}.skill p{color:var(--muted);line-height:1.6}.about-nails{background:var(--rose);border-radius:12px;padding:30px;margin:20px 0 90px}.about-nails p{margin:10px 0 0;line-height:1.7;max-width:750px}
 .resume{padding:65px 0 110px;max-width:760px}.resume h1{font:400 55px var(--display);color:var(--burg);margin:0 0 22px}.resume p{line-height:1.7}.r-row{padding:19px 0;border-bottom:1px solid var(--line)}.r-row strong{color:var(--burg)}.r-row span{display:block;color:#75696c;font-size:14px;margin-top:5px}.footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:36px 0 45px;border-top:1px solid var(--line)}.footer b{color:var(--burg);font:400 29px var(--display)}.footer a{text-decoration:underline;color:var(--burg)}.footer p{font-size:13px;color:#83777c}
 @media(max-width:1100px){.project-list{grid-template-columns:repeat(2,1fr)}.signature{grid-template-columns:1fr}.about-hero{gap:35px}}
-@media(max-width:690px){.shell{padding:0 20px}.site-head{height:72px}.logo{font-size:32px}.main-nav{gap:14px;font-size:12px;letter-spacing:0}.cat-card{height:205px}.cat-card h3{font-size:19px}.cat-card p{display:none}.cat-card .content{inset:auto 10px 14px}.cat-card .idx{top:10px;left:10px}.signature{margin:28px 0 45px}.signature-copy{padding:25px}.signature-copy h2{font-size:33px}.experience{justify-content:start}.brands{font-size:16px;gap:11px}.brands span+span{padding-left:11px}.about-hero{grid-template-columns:1fr;gap:24px;padding:40px 0}.view-head{padding:42px 0 30px}.view-head h1{font-size:45px}.project-list{grid-template-columns:1fr}.detail{padding:45px 0}.case-blocks,.skills3{grid-template-columns:1fr}.about-hero img{height:350px}.footer{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.shell{padding:0 20px}.site-head{height:72px}.logo{font-size:32px}.main-nav{gap:14px;font-size:12px;letter-spacing:0}.cat-card{height:205px}.cat-card h3{font-size:19px}.cat-card p{display:none}.cat-card .content{inset:auto 10px 14px}.cat-card .idx{top:10px;left:10px}.signature{margin:28px 0 45px}.signature-copy{padding:25px}.signature-copy h2{font-size:33px}.experience{justify-content:start}.brands{font-size:16px;gap:11px}.brands span+span{padding-left:11px}.about-hero{grid-template-columns:1fr;gap:24px;padding:40px 0}.view-head{padding:42px 0 30px}.view-head h1{font-size:45px}.project-list{grid-template-columns:1fr}.detail{padding:45px 0}.case-blocks,.skills3{grid-template-columns:1fr}.about-hero img{height:350px}.footer{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} .cat-card img{transition:none}.proj{transition:none}}
 
 /* V10 / recommendations — shared editorial design language */
@@ -58,7 +60,7 @@
 .v10-rec-card footer{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 .v10-rec-card footer small{font-size:12px;color:#80767a}
 .v10-back{padding:28px 0 90px}
-@media(max-width:1040px){.v10-rec-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.v10-rec-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* V11: recommendations use editorial colour accents and *full* screenshots. */
 .v10-featured{border:1.5px solid #d3bdc5;background:var(--soft);border-radius:18px;box-shadow:0 10px 25px rgba(76,5,12,.035)}
@@ -75,7 +77,7 @@
 .v10-rec-card .v10-role{margin-top:-3px;min-height:unset;line-height:1.5}
 .v10-rec-card footer{margin-top:7px;align-items:flex-start;flex-wrap:wrap}
 .v10-rec-card footer small{line-height:1.45;max-width:69%}
-@media(max-width:920px){.v10-rec-list{grid-template-columns:1fr;gap:20px}}
+@media(max-width:900px){.v10-rec-list{grid-template-columns:1fr;gap:20px}}
 /* Edit mode: deliberately separate from the public-facing design */
 .opportunity-line{color:var(--burg);font-size:12px;font-weight:700;margin:16px 0 0;line-height:1.5;letter-spacing:.015em}.footer-opportunity{font-size:12px!important;margin-top:7px!important;color:var(--muted)}.about-social{margin-top:20px}.about-social a{color:var(--burg);border-bottom:1px solid var(--burg);font-weight:bold}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -196,7 +198,7 @@ body{background:var(--cream);font-family:var(--body)}
 .rec-source{margin:0;padding:clamp(4px,1vw,10px);background:#fff;border:1px solid var(--line)}
 .rec-frame{overflow:hidden;aspect-ratio:var(--frame-ratio,auto)}
 .rec-frame img{display:block;width:100%;height:auto}
-@media(max-width:690px){
+@media(max-width:700px){
  .v10-featured-grid{grid-template-columns:1fr}
  .v10-directory-head{align-items:flex-start;flex-direction:column;gap:8px}
  .v10-filter-bar{justify-content:flex-start}
@@ -500,3 +502,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .rec-original>summary::-webkit-details-marker{display:none}
 .rec-original[open]>summary span{transform:rotate(45deg)}
 .rec-original .rec-source{margin:6px 0 0}
+/* Phase 6 — between phone and tablet the hero kept its minimum height by growing wider than the screen. */
+@media(min-width:621px) and (max-width:760px){.v5-stage{aspect-ratio:auto;height:410px;min-height:0}}
