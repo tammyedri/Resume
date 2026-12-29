@@ -4,8 +4,8 @@
 [tabindex="-1"]:focus{outline:0}
 :root{
  --paper:#fff;--ink:#161214;--muted:#5f575b;--rule:#161214;
- --burg:#7a3145;--pink:#e58aa4;--hot:#d34d75;
- --butter:#f7e27c;--mint:#a9dcc8;--lilac:#d6c8ee;--cream:#f6efe8;
+ --burg:#7a3145;--pink:#f9b2c3;--hot:#d34d75;
+ --butter:#f7e48b;--mint:#a1e3ca;--lilac:#d7c3f7;--cream:#faeff0;
  --poster:"Anton",Impact,"Arial Narrow",sans-serif;--body:"DM Sans",Arial,sans-serif;--voice:"Instrument Serif",Georgia,serif;
  --pad:clamp(18px,3.4vw,52px);
  /* Type scale. Sans: four sizes, weights 400/600/700. Poster: four heading sizes. Serif: two. */
@@ -21,7 +21,8 @@ h1,h2,h3{text-wrap:balance}p,li,blockquote{text-wrap:pretty}
 time,td:last-child,.tabs i,.facts b{font-variant-numeric:lining-nums tabular-nums}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.foot :focus-visible,.band-dark :focus-visible,.words :focus-visible,.talk:focus-visible,.tabs [aria-pressed="true"]:focus-visible{outline-color:#fff;outline-offset:-5px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--ink);color:#fff;padding:10px 14px}
 
 /* Header: a ruled strip of cells, the conversation cell in burgundy. */
