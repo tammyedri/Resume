@@ -8,6 +8,8 @@ const q=s=>document.querySelector(s);
 const qa=s=>Array.from(document.querySelectorAll(s));
 function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function src(k){return PHOTO[k]||''}
+function dims(k){const s=(SITE_DATA.imageSizes||{})[k];return s?` width="${s[0]}" height="${s[1]}"`:''}
+function setPhoto(el,k){if(!el)return;const s=(SITE_DATA.imageSizes||{})[k];if(s){el.width=s[0];el.height=s[1]}el.src=src(k)}
 function textAt(sel,val){const el=q(sel);if(el)el.textContent=val}
 function renderCopy(){
  const f=SITE_DATA.fields;
@@ -20,14 +22,14 @@ function renderCopy(){
  qa('a[data-social="instagram"]').forEach(a=>a.href=f.instagram);
  qa('a[data-social="linkedin"]').forEach(a=>a.href=f.linkedin);
 }
-function categoryCard(id){const c=CAT[id];return `<a class="cat-card" href="#category/${esc(id)}" aria-label="View ${esc(c.label)} projects"><img loading="lazy" src="${esc(src(c.img))}" alt="${esc(c.label)} project photograph"><span class="idx">${esc(c.n)}</span><div class="content"><h3>${esc(c.label)}</h3><p>${esc(c.sub)}</p><span class="arrow" aria-hidden="true">↗</span></div></a>`}
+function categoryCard(id){const c=CAT[id];return `<a class="cat-card" href="#category/${esc(id)}" aria-label="View ${esc(c.label)} projects"><img loading="lazy" src="${esc(src(c.img))}"${dims(c.img)} alt="${esc(c.label)} project photograph"><span class="idx">${esc(c.n)}</span><div class="content"><h3>${esc(c.label)}</h3><p>${esc(c.sub)}</p><span class="arrow" aria-hidden="true">↗</span></div></a>`}
 const featuredIds=['arcade','wolt-event','wolt-hiring','wolt-careers','neo-pop'];
 const proofByProject={arcade:'mor','wolt-hiring':'marie'};
 const neoRelatedIds=['neo-shoot','neo-social','neo-packaging','neo-merchandising'];
 function projectImage(key,alt,sizes,priority=false){
  const widths=SITE_DATA.imageWidths[key];
  const variants=widths?` srcset="assets/${esc(key)}-small.webp ${widths[0]}w, ${esc(src(key))} ${widths[1]}w" sizes="${esc(sizes)}"`:'';
- return `<img src="${esc(src(key))}"${variants} loading="${priority?'eager':'lazy'}" decoding="async" alt="${esc(alt)}">`;
+ return `<img src="${esc(src(key))}"${dims(key)}${variants} loading="${priority?'eager':'lazy'}" decoding="async" alt="${esc(alt)}">`;
 }
 const v2Tags={'wolt-channel-optimization':['recruitment','digital'],'yozmot-community':['events','brand'],'neo-packaging':['brand','digital'],'neo-merchandising':['events','brand'],arcade:['events','recruitment'],campus:['events','recruitment'],'wolt-event':['events','recruitment'],'neo-pop':['events','brand'],exam:['events','recruitment'],employer:['recruitment','brand'],'wolt-awareness':['recruitment','digital'],studio:['production'],'neo-shoot':['production','brand'],'wolt-shoot':['production','recruitment'],'wolt-careers':['digital','recruitment'],virtual:['digital','brand'],'neo-social':['digital','brand'],'wolt-toolkit':['digital','recruitment'],'wolt-hiring':['recruitment','digital'],'intel-slides':['events','recruitment'],'wolt-mobility':['recruitment','brand']};
 const v2Options=[['all','All projects'],['recruitment','Recruitment marketing'],['events','Events & activations'],['production','Creative production'],['digital','Digital & content'],['brand','Brand experience']];let v2Filter='all';
@@ -153,14 +155,14 @@ function v9UpdateNailPreview(){
  v9NailIndex=(v9NailIndex+arr.length)%arr.length;
  const v=arr[v9NailIndex],i=v9NailIndex+1;
  const nail=q('#v9-nail-photo'),brand=q('#v9-nail-brand');
- if(nail)nail.src=src('nail_'+i);
- if(brand)brand.src=src('nail_brand_'+i);
+ setPhoto(nail,'nail_'+i);
+ setPhoto(brand,'nail_brand_'+i);
  textAt('#v9-nail-label',v.context.toUpperCase());
  textAt('#v9-nail-subtitle',v.title);
  textAt('#v9-nail-count',String(i).padStart(2,'0')+' / '+String(arr.length).padStart(2,'0'));
 }
 function v9Render(){
- document.querySelectorAll('[data-v9-photo]').forEach(el=>{const k=el.dataset.v9Photo;if(src(k))el.src=src(k)});
+ document.querySelectorAll('[data-v9-photo]').forEach(el=>{const k=el.dataset.v9Photo;if(src(k))setPhoto(el,k)});
  const f=SITE_DATA.fields;
  textAt('#v9-social-intro',f.socialIntro||'');
  textAt('#v9-social-studio-text',f.socialStudio||'');
@@ -169,7 +171,7 @@ function v9Render(){
  textAt('#v9-nails-intro',f.nailsIntro||'');
  const container=q('#v9-nail-gallery');
  if(container){container.innerHTML=(SITE_DATA.nailPairs||[]).map((p,idx)=>{
-  const i=idx+1;return `<article class="v9-nail-card"><div class="v9-nail-card-top"><div><strong>${esc(p.title)}</strong><small>${esc(p.context)}</small></div><span class="v9-num">${String(i).padStart(2,'0')} / 06</span></div><div class="v9-nail-card-grid"><figure><img loading="lazy" src="${esc(src('nail_brand_'+i))}" alt="${esc(p.context)} visual reference"><figcaption>THE LOOK / THE INSPIRATION</figcaption></figure><figure><img loading="lazy" src="${esc(src('nail_'+i))}" alt="Matching manicure for ${esc(p.context)}"><figcaption>THE NAILS</figcaption></figure></div><p class="v9-nail-card-note">${esc(p.note)}</p></article>`
+  const i=idx+1;return `<article class="v9-nail-card"><div class="v9-nail-card-top"><div><strong>${esc(p.title)}</strong><small>${esc(p.context)}</small></div><span class="v9-num">${String(i).padStart(2,'0')} / 06</span></div><div class="v9-nail-card-grid"><figure><img loading="lazy" src="${esc(src('nail_brand_'+i))}"${dims('nail_brand_'+i)} alt="${esc(p.context)} visual reference"><figcaption>THE LOOK / THE INSPIRATION</figcaption></figure><figure><img loading="lazy" src="${esc(src('nail_'+i))}"${dims('nail_'+i)} alt="Matching manicure for ${esc(p.context)}"><figcaption>THE NAILS</figcaption></figure></div><p class="v9-nail-card-note">${esc(p.note)}</p></article>`
  }).join('')}
  v9UpdateNailPreview();
 }
@@ -179,7 +181,7 @@ document.addEventListener('click',e=>{
 });
 
 let v2NailIndex=0;
-function renderV2Nails(){const pairs=SITE_DATA.nailPairs||[];if(!pairs.length)return;v2NailIndex=(v2NailIndex+pairs.length)%pairs.length;const p=pairs[v2NailIndex],i=v2NailIndex+1;const look=q('#v2-look'),nail=q('#v2-nails');look.src=src('nail_brand_'+i);look.alt=p.context+' reference';nail.src=src('nail_'+i);nail.alt='Manicure matching '+p.context;textAt('#v2-pair-label',i+' / '+pairs.length+' · '+p.context)}
+function renderV2Nails(){const pairs=SITE_DATA.nailPairs||[];if(!pairs.length)return;v2NailIndex=(v2NailIndex+pairs.length)%pairs.length;const p=pairs[v2NailIndex],i=v2NailIndex+1;const look=q('#v2-look'),nail=q('#v2-nails');setPhoto(look,'nail_brand_'+i);look.alt=p.context+' reference';setPhoto(nail,'nail_'+i);nail.alt='Manicure matching '+p.context;textAt('#v2-pair-label',i+' / '+pairs.length+' · '+p.context)}
 q('#v2-prev').addEventListener('click',()=>{v2NailIndex--;renderV2Nails()});q('#v2-next').addEventListener('click',()=>{v2NailIndex++;renderV2Nails()});q('#v2-print-cv').addEventListener('click',()=>window.print());
 const v2Observer=(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)?new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('v2-in-view');v2Observer.unobserve(entry.target)}})},{threshold:.14}):null;
 function observeV2(){if(v2Observer)qa('.proj-image,.v2-personal-grid>article,.case-image,.detail-gallery figure,.v6-cover').forEach(el=>{if(!el.classList.contains('v2-in-view'))v2Observer.observe(el)})}
@@ -199,13 +201,13 @@ function v10FeaturedCard(rec){
 function v10Card(rec){
  const photo=src(rec.photo);
  const body=rec.text
-  ?`<span class="rec-label">LinkedIn recommendation · <time datetime="${esc(rec.date)}">November 9, 2026</time></span><blockquote class="rec-body">${rec.text.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</blockquote>`
+  ?`<span class="rec-label">LinkedIn recommendation · <time datetime="${esc(rec.date)}">${esc(new Date(rec.date+"T12:00:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}))}</time></span><blockquote class="rec-body">${rec.text.map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</blockquote>`
   :rec.translation
    ?`<span class="rec-label">English translation${rec.id==='tom'?' of visible text':''}</span><blockquote class="rec-body">${esc(rec.translation)}</blockquote>`
    :`<blockquote class="rec-body">“${esc(rec.quote)}”</blockquote>`;
  const frame=rec.frame?` style="--frame-ratio:${rec.frame.join('/')}"`:'';
  const screenshot=photo
-  ?`<figure class="rec-source"><div class="rec-frame"${frame}><img src="${esc(photo)}" loading="lazy" alt="Original LinkedIn ${rec.kind.endsWith('comment')?'comment':'recommendation'} from ${esc(rec.name)}"></div></figure>`
+  ?`<details class="rec-original"><summary>View the original ${rec.kind.endsWith('comment')?'comment':'recommendation'} <span aria-hidden="true">+</span></summary><figure class="rec-source"><div class="rec-frame"${frame}><img src="${esc(photo)}"${dims(rec.photo)} loading="lazy" alt="Original LinkedIn ${rec.kind.endsWith('comment')?'comment':'recommendation'} from ${esc(rec.name)}"></div></figure></details>`
   :'';
  return `<article class="v10-rec-card" id="recommendation-${esc(rec.id)}" tabindex="-1"><span class="v10-kicker">${esc(rec.group)} / ${esc(rec.kind)}</span><h3>${esc(rec.name)}</h3><div class="v10-role">${esc(rec.role)}</div>${body}${screenshot}</article>`;
 }

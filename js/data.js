@@ -675,7 +675,14 @@ window.PORTFOLIO_DATA = {
    "summary": "Professional expertise, trust, structure and warmth.",
    "quote": "Tammy is supportive, reliable and happy to share her knowledge.",
    "photo": "recommendation_marie",
-   "featured": true
+   "featured": true,
+   "date": "2026-07-16",
+   "text": [
+    "I’ve had the chance to work very closely with Tammy, and she is genuinely one of those colleagues who makes both the work and the team around her better.",
+    "Tammy combines strong Employer Branding and Recruitment Marketing expertise with an incredibly thoughtful and collaborative approach. She is someone you can trust with both the bigger strategic projects and the more operational details, always bringing structure, her knowledge of the market, and her good judgment.",
+    "Tammy is supportive, reliable and happy to share her knowledge. She cares deeply about doing things well, but also about the people she works with, and she brings warmth, humour and positive energy even during the busiest or most challenging moments.",
+    "I’ve learned a lot from working with her and feel very lucky to have had the chance to work with her in very close partnership."
+   ]
   },
   {
    "id": "yarin",
@@ -686,7 +693,15 @@ window.PORTFOLIO_DATA = {
    "summary": "A client–agency relationship built on clear thinking, challenge and trust.",
    "quote": "the person we hoped would be on the call.",
    "photo": "recommendation_yarin",
-   "featured": true
+   "featured": true,
+   "date": "2026-10-29",
+   "text": [
+    "I had the pleasure of working with Tammy for a long stretch, when she was our client at Wolt and we ran their recruitment marketing at Young Media. Tammy is one of the sharpest and most dedicated recruitment marketers I have worked with.",
+    "Working with Tammy was the rare client relationship where I looked forward to the meetings. She was our client at Wolt, we ran their recruitment marketing at Young Media, and somewhere along the way she went from \"client\" to \"the person we hoped would be on the call.\"",
+    "Tammy is sharp, assertive and genuinely brilliant. She knows exactly what she wants, says it clearly, and is usually right (annoying, but efficient). She is also seriously, laugh-out-loud funny. Like, really, really, really funny. The kind of funny that makes a Monday morning campaign review something you actually enjoy.",
+    "What makes her special is the balance. She can push hard and challenge you, and still be warm, polite and human every step of the way. Her English is the kind that makes you quietly consider taking a course. On top of that, she gets recruitment marketing and employer branding on a deep level: what the business needs, what candidates respond to, and how to turn both into a campaign that works.",
+    "Any team looking for a recruitment marketing and employer branding specialist who delivers and elevates everyone around her should jump at the chance to hire Tammy. I recommend her without hesitation."
+   ]
   },
   {
    "id": "hadar",
@@ -944,6 +959,208 @@ window.PORTFOLIO_DATA = {
   "nail_brand_6": [
    420,
    735
+  ]
+ },
+ "imageSizes": {
+  "portrait": [
+   1024,
+   1024
+  ],
+  "portrait_camera": [
+   750,
+   850
+  ],
+  "intel_event": [
+   920,
+   750
+  ],
+  "intel_play": [
+   920,
+   800
+  ],
+  "intel_staff": [
+   1000,
+   650
+  ],
+  "intel_brand": [
+   920,
+   760
+  ],
+  "neo_pop": [
+   850,
+   950
+  ],
+  "neo_pop2": [
+   850,
+   950
+  ],
+  "studio": [
+   920,
+   760
+  ],
+  "studio2": [
+   920,
+   760
+  ],
+  "personal1": [
+   570,
+   450
+  ],
+  "personal2": [
+   570,
+   450
+  ],
+  "personal3": [
+   570,
+   450
+  ],
+  "personal4": [
+   570,
+   450
+  ],
+  "personal5": [
+   570,
+   450
+  ],
+  "personal6": [
+   570,
+   450
+  ],
+  "personal7": [
+   570,
+   450
+  ],
+  "type": [
+   1400,
+   294
+  ],
+  "social_studio_1": [
+   646,
+   1400
+  ],
+  "social_studio_2": [
+   646,
+   1400
+  ],
+  "social_neo_1": [
+   786,
+   1400
+  ],
+  "social_neo_2": [
+   728,
+   1400
+  ],
+  "social_personal_1": [
+   705,
+   1400
+  ],
+  "social_personal_2": [
+   787,
+   1400
+  ],
+  "nail_1": [
+   551,
+   980
+  ],
+  "nail_brand_1": [
+   551,
+   980
+  ],
+  "nail_2": [
+   551,
+   980
+  ],
+  "nail_brand_2": [
+   839,
+   980
+  ],
+  "nail_3": [
+   735,
+   980
+  ],
+  "nail_brand_3": [
+   735,
+   980
+  ],
+  "nail_4": [
+   735,
+   980
+  ],
+  "nail_brand_4": [
+   735,
+   980
+  ],
+  "nail_5": [
+   735,
+   980
+  ],
+  "nail_brand_5": [
+   735,
+   980
+  ],
+  "nail_6": [
+   735,
+   980
+  ],
+  "nail_brand_6": [
+   735,
+   980
+  ],
+  "recommendation_marie": [
+   1556,
+   668
+  ],
+  "recommendation_yarin": [
+   1228,
+   1056
+  ],
+  "recommendation_hadar": [
+   988,
+   382
+  ],
+  "recommendation_tal": [
+   986,
+   312
+  ],
+  "recommendation_anna": [
+   986,
+   368
+  ],
+  "recommendation_oday": [
+   976,
+   260
+  ],
+  "recommendation_daniel": [
+   992,
+   220
+  ],
+  "recommendation_gilboa": [
+   984,
+   220
+  ],
+  "recommendation_rotem": [
+   984,
+   178
+  ],
+  "recommendation_katie": [
+   1000,
+   148
+  ],
+  "recommendation_tom": [
+   994,
+   156
+  ],
+  "recommendation_sonya_1": [
+   992,
+   256
+  ],
+  "neo_merch_edit": [
+   757,
+   1300
+  ],
+  "neo_socks_edit": [
+   960,
+   1200
   ]
  }
 };
