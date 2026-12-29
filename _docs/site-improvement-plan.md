@@ -99,11 +99,15 @@ What already worked: text contrast passes on the home page, a skip link and visi
 - Add a favicon.
 - Use one job title consistently, and reword one defensive line on The Feed Edit.
 
-### Phase 2: edit the home page to about 60% of its length
+### Phase 2: a shorter home page (done on this branch)
 
-- Merge "The practice", "Working philosophy" and "Field notes" into one section.
-- Show four or five flagship stories; move the rest behind one link per collection.
-- Remove duplicate links to the same destination within one screen.
+- Removed the "contents" strip that repeated the header navigation.
+- Five flagship stories instead of six; "Local Faces. Real Stories." is now a spotlight.
+- Each collection ends with three linked spotlights in place of nested accordions (26 accordions down to 5, 50 links down to 33).
+- "The practice", "How I work" and "Field notes" are one chapter; the header loses its "Field notes" item and fits one row on a phone.
+- One link per destination within a section.
+- Result: 12,077px to 10,085px on desktop (83%) and 14,423px to 13,010px on mobile (90%). The 60% target was not reached.
+- What is left is mostly the five flagship panels. Getting to 60% means showing four flagships, or replacing the tall diagram panels with photos in phase 3. Both are content choices for the site owner.
 
 ### Phase 3: put photos on the flagship stories
 
