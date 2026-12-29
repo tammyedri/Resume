@@ -38,7 +38,7 @@ function v2SetupFilters(){const ft=q('#p4-filter-toggle');if(ft&&!ft.dataset.rea
 function projectCard(p,showRole=false){
  const key=p.img||(p.gallery||[]).find(k=>src(k));const labels=(p.steps||[]).slice(0,4).map(([label])=>label);const flow=labels.length?'<div class="v2-cover-flow">'+labels.map((label,i)=>'<span><b>'+String(i+1).padStart(2,'0')+'</b> '+esc(label)+'</span>').join('')+'</div>':'<div class="v2-cover-type">'+esc(p.kind)+'</div>';
  const photo=key&&src(key)?'<div class="proj-image">'+projectImage(key,p.visual||p.company+' project visual','(max-width: 620px) 90vw, 50vw')+'</div>':'<div class="proj-image ed-type-cover"><span>'+esc(p.company)+' / '+esc(p.date||'')+'</span><strong>'+esc(p.diagramTitle||p.kind)+'</strong>'+(labels.length?flow:'')+'<div class="ed-cover-stripes" aria-hidden="true"></div></div>';
- return `<a class="proj" href="#project/${encodeURIComponent(p.id)}">${photo}<div class="proj-inner">
+ return `<a class="proj" href="work/${encodeURIComponent(p.id)}/">${photo}<div class="proj-inner">
   <span class="company">${esc(p.company)} · ${esc(p.date||"")}</span><span class="ed-project-kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3>
   <p>${esc(p.short)}</p>${showRole&&p.proof?`<p class="v2-role"><strong>My role:</strong> ${esc(p.proof)}</p>`:''}<span class="more">Explore project <span aria-hidden="true">↗</span></span></div></a>`;
 }
@@ -60,10 +60,10 @@ function v7Case(p,index,flag){
  const cover=p.img||(p.gallery||[]).find(k=>src(k));const keys=[...new Set([cover,...(p.gallery||[])].filter(k=>k&&src(k)))];
  const image=flag?(cover?'<div class="v6-cover">'+projectImage(cover,p.visual||p.company+' project photograph','(max-width: 620px) 90vw, 55vw')+'</div>':v7Evidence(p)):'';
  const gallery=flag?v7Gallery(p,keys):'';
- const copy='<div class="v6-case-copy"><span class="v6-meta">'+(flag?'FLAGSHIP / ':'')+String(index).padStart(2,'0')+' · '+esc(p.company)+' · '+esc(p.date||'')+'</span><h4>'+esc(p.title)+'</h4><p class="v6-kind">'+esc(p.kind)+'</p><p class="v6-desc">'+esc(p.short)+'</p><details class="v6-inline-case"><summary>'+ (flag?'Read case study':'Project spotlight') +' <span aria-hidden="true"></span></summary><div class="v6-case-detail">'+[['Opportunity',p.challenge],['Approach',p.idea||p.short],['My contribution',p.myRole||p.proof],['Result',p.outcome]].filter(([,v])=>v).map(([label,v])=>'<div><h5>'+esc(label)+'</h5><p>'+esc(v)+'</p></div>').join('')+gallery+'<a class="textlink" href="#project/'+encodeURIComponent(p.id)+'">Full project &amp; evidence ↗</a></div></details>'+v7Context(p)+'</div>';
+ const copy='<div class="v6-case-copy"><span class="v6-meta">'+(flag?'FLAGSHIP / ':'')+String(index).padStart(2,'0')+' · '+esc(p.company)+' · '+esc(p.date||'')+'</span><h4>'+esc(p.title)+'</h4><p class="v6-kind">'+esc(p.kind)+'</p><p class="v6-desc">'+esc(p.short)+'</p><details class="v6-inline-case"><summary>'+ (flag?'Read case study':'Project spotlight') +' <span aria-hidden="true"></span></summary><div class="v6-case-detail">'+[['Opportunity',p.challenge],['Approach',p.idea||p.short],['My contribution',p.myRole||p.proof],['Result',p.outcome]].filter(([,v])=>v).map(([label,v])=>'<div><h5>'+esc(label)+'</h5><p>'+esc(v)+'</p></div>').join('')+gallery+'<a class="textlink" href="work/'+encodeURIComponent(p.id)+'/">Full project &amp; evidence ↗</a></div></details>'+v7Context(p)+'</div>';
  return '<article class="v6-case '+(flag?'v6-hero v7-flagship '+(cover?'v7-photo':'v7-diagram'):'v6-text')+'">'+image+copy+'</article>';
 }
-function updateLists(){let index=0;q('#v3-work-groups').innerHTML=v7Groups.map(g=>{const get=id=>PROJECTS.find(p=>p.id===id);return '<section class="v6-work-group v6-group-'+g.theme+'"><header class="v6-group-head"><span class="v6-meta">'+g.num+' / COLLECTION</span><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.subtitle)+'</p></div></header>'+g.featured.map(get).filter(Boolean).map(p=>v7Case(p,++index,true)).join('')+'<div class="p2-also">'+g.other.slice(0,3).map(get).filter(Boolean).map(p=>'<a class="p2-also-card" href="#project/'+encodeURIComponent(p.id)+'"><span class="v6-meta">'+esc(p.company)+' · '+esc(p.date||'')+'</span><strong>'+esc(p.title)+'</strong><span class="p2-also-kind">'+esc(p.kind)+'</span><b aria-hidden="true">↗</b></a>').join('')+'</div></section>'}).join('');v2SetupFilters()}
+function updateLists(){let index=0;q('#v3-work-groups').innerHTML=v7Groups.map(g=>{const get=id=>PROJECTS.find(p=>p.id===id);return '<section class="v6-work-group v6-group-'+g.theme+'"><header class="v6-group-head"><span class="v6-meta">'+g.num+' / COLLECTION</span><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.subtitle)+'</p></div></header>'+g.featured.map(get).filter(Boolean).map(p=>v7Case(p,++index,true)).join('')+'<div class="p2-also">'+g.other.slice(0,3).map(get).filter(Boolean).map(p=>'<a class="p2-also-card" href="work/'+encodeURIComponent(p.id)+'/"><span class="v6-meta">'+esc(p.company)+' · '+esc(p.date||'')+'</span><strong>'+esc(p.title)+'</strong><span class="p2-also-kind">'+esc(p.kind)+'</span><b aria-hidden="true">↗</b></a>').join('')+'</div></section>'}).join('');v2SetupFilters()}
 function detailBlock(label,contents){
  return String(contents||'').trim()?`<section class="case-block"><h2>${esc(label)}</h2><p>${esc(contents)}</p></section>`:'';
 }
@@ -76,7 +76,7 @@ function detail(p){
   return `<figure>${projectImage(key,caption||p.company+' project detail','(max-width: 660px) 90vw, 440px')}${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`;
  }).join('');
  const featured=featuredIds.map(id=>PROJECTS.find(project=>project.id===id));
- const contents=`<nav class="case-contents" aria-label="Featured case studies"><h2>Selected work</h2>${featured.map(project=>`<a href="#project/${encodeURIComponent(project.id)}"${project.id===p.id?' aria-current="page"':''}><span>${esc(project.company)}</span>${esc(project.title)}</a>`).join('')}</nav>`;
+ const contents=`<nav class="case-contents" aria-label="Featured case studies"><h2>Selected work</h2>${featured.map(project=>`<a href="work/${encodeURIComponent(project.id)}/"${project.id===p.id?' aria-current="page"':''}><span>${esc(project.company)}</span>${esc(project.title)}</a>`).join('')}</nav>`;
  const flow=p.steps?`<section class="case-flow"><h2>${esc(p.diagramTitle)}</h2><p>${esc(p.diagramCaption)}</p><div>${p.steps.map(([label,copy])=>`<details><summary>${esc(label)}</summary><p>${esc(copy)}</p></details>`).join('')}</div></section>`:'';
  const video=p.reel?`<figure class="case-video"><video controls playsinline preload="none" poster="${esc(src(p.img))}" aria-label="${esc(p.reelCaption)}"><source src="assets/${esc(p.reel)}.mp4" type="video/mp4"></video><figcaption>${esc(p.reelCaption)}</figcaption></figure>`:'';
  const rec=(SITE_DATA.recommendations||[]).find(r=>r.id===proofByProject[p.id]);
@@ -84,14 +84,14 @@ function detail(p){
  const flagIdx=featuredIds.indexOf(p.id),isFlag=flagIdx>-1;
  const navPrev=isFlag?PROJECTS.find(x=>x.id===featuredIds[(flagIdx+featuredIds.length-1)%featuredIds.length]):prev,navNext=isFlag?PROJECTS.find(x=>x.id===featuredIds[(flagIdx+1)%featuredIds.length]):next;
  const related=p.id==='neo-pop'?neoRelatedIds.map(id=>PROJECTS.find(project=>project.id===id)).filter(Boolean):[];
- const relatedWork=related.length?`<section class="related-work"><h2>More from Neo Funwear</h2><ul>${related.map(project=>`<li><a class="textlink" href="#project/${encodeURIComponent(project.id)}">${esc(project.title)}</a></li>`).join('')}</ul></section>`:'';
+ const relatedWork=related.length?`<section class="related-work"><h2>More from Neo Funwear</h2><ul>${related.map(project=>`<li><a class="textlink" href="work/${encodeURIComponent(project.id)}/">${esc(project.title)}</a></li>`).join('')}</ul></section>`:'';
  return `<article class="detail case-spread">
   <div class="case-header"><header><a href="#work" class="crumb">← Project library</a><p class="eyebrow">${esc(p.company)} / ${esc(p.kind)} · ${esc(p.date||"")}</p><h1>${esc(p.title)}</h1><p class="lede">${esc(p.short)}</p>
   ${p.audience?`<p class="case-fact"><strong>Audience</strong> ${esc(p.audience)}</p>`:''}
   ${p.myRole?`<p class="case-fact"><strong>My contribution</strong> ${esc(p.proof||p.myRole)}</p>`:''}</header>${contents}</div>
   ${cover}${video}<div class="case-blocks">${blocks}</div>${flow}${proof}
   ${gallery?`<section class="case-photos"><h2>Project details</h2><div class="detail-gallery">${gallery}</div></section>`:''}${relatedWork}
-  <nav class="v2-case-nav" aria-label="${isFlag?'Browse case studies':'Browse adjacent projects'}"><a href="#project/${encodeURIComponent(navPrev.id)}"><span>← PREVIOUS ${isFlag?'CASE STUDY':'PROJECT'}</span><strong>${esc(navPrev.title)}</strong></a><a href="#project/${encodeURIComponent(navNext.id)}"><span>NEXT ${isFlag?'CASE STUDY':'PROJECT'} →</span><strong>${esc(navNext.title)}</strong></a></nav><p class="case-end"><a href="#work" class="textlink">Browse all projects</a> · <a href="#contact" class="textlink">Let’s talk about the work ↗</a></p>
+  <nav class="v2-case-nav" aria-label="${isFlag?'Browse case studies':'Browse adjacent projects'}"><a href="work/${encodeURIComponent(navPrev.id)}/"><span>← PREVIOUS ${isFlag?'CASE STUDY':'PROJECT'}</span><strong>${esc(navPrev.title)}</strong></a><a href="work/${encodeURIComponent(navNext.id)}/"><span>NEXT ${isFlag?'CASE STUDY':'PROJECT'} →</span><strong>${esc(navNext.title)}</strong></a></nav><p class="case-end"><a href="#work" class="textlink">Browse all projects</a> · <a href="#contact" class="textlink">Let’s talk about the work ↗</a></p>
  </article>`;
 }
 
@@ -108,13 +108,30 @@ function enterHistoryEntry(){
 }
 let scrollSaveTimer=0;
 window.addEventListener('scroll',()=>{if(!scrollKey)return;const key=scrollKey,y=window.scrollY;clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(()=>{scrollStore[key]=y;try{sessionStorage.setItem('scrollStore',JSON.stringify(scrollStore))}catch(e){}},120)},{passive:true});
+// A project lives at /work/<id>/; every other view is a #hash on the root page.
+function currentRoute(){
+ const hash=location.hash.replace(/^#/,'');if(hash)return hash;
+ const path=location.pathname;const m=path.match(/\/work\/([^/]+)\/?$/);
+ if(m)return 'project/'+decodeURIComponent(m[1]);
+ return /\/(index\.html)?$/.test(path)?'home':'notfound';
+}
+function urlFor(r){
+ const m=r.match(/^project\/([^/]+)$/);
+ if(m&&PROJECTS.some(p=>p.id===m[1]))return '/work/'+encodeURIComponent(m[1])+'/';
+ return '/'+(r&&r!=='home'?'#'+r:'');
+}
+function routeFromHref(href){
+ if(href.startsWith('#'))return href.slice(1)||'home';
+ const m=href.match(/^\/?work\/([^/]+)\/?$/);return m?'project/'+decodeURIComponent(m[1]):null;
+}
 function route(){
- const hash=location.hash.replace(/^#/,'')||'home';const [kind,id]=hash.split('/');
+ const hash=currentRoute();const [kind,id]=hash.split('/');
  if(kind==='main-content'){q('#main-content').focus();return}
  if(kind==='contact'&&q('.page.is-active')){const footer=q('#contact');footer.focus({preventScroll:true});footer.scrollIntoView({block:'start'});qa('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));q('[data-nav="contact"]').setAttribute('aria-current','location');return}
  const sectionAnchor=['selected-work','perspective','field-notes','experience-chapter','contact'].includes(kind)?kind:null;
  let target=['home','work','about','resume','recommendations','social','brand-details'].includes(kind)?kind:['category','project'].includes(kind)?kind:sectionAnchor?'home':'notfound';
  if((target==='category'&&!CAT[id])||(target==='project'&&!PROJECTS.some(p=>p.id===id)))target='notfound';
+ if(target==='project'&&location.pathname+location.hash!==urlFor(hash)){try{history.replaceState(history.state,'',urlFor(hash))}catch(e){}}
  qa('.page').forEach(p=>p.classList.toggle('is-active',p.id==='view-'+target));
  qa('video').forEach(video=>video.pause());
  if(target==='recommendations'&&!q('#v10-all-recommendations article'))v10RenderRecommendations();
@@ -242,4 +259,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-v7-prev],[
 document.addEventListener('scroll',e=>{const track=e.target;if(!track.matches?.('.v7-gallery-track'))return;const g=track.closest('[data-v7-gallery]'),item=track.firstElementChild;if(!item)return;const gap=parseFloat(getComputedStyle(track).columnGap)||0;const count=track.children.length;const index=Math.min(count,Math.max(1,Math.round(track.scrollLeft/(item.getBoundingClientRect().width+gap))+1));g.querySelector('[data-v7-count]').textContent=index+' / '+count},true);
 function playEditorialReveal(){const stage=q('.v5-stage');if(!stage)return;stage.classList.remove('v5-motion');if(q('#view-home').classList.contains('is-active')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){void stage.offsetWidth;stage.classList.add('v5-motion')}}
 playEditorialReveal();
-window.addEventListener("hashchange",()=>{route();if(location.hash==='#home'||!location.hash)playEditorialReveal()});
+let navQueued=false;
+function onNavigate(){if(navQueued)return;navQueued=true;setTimeout(()=>{navQueued=false;route();if(currentRoute()==='home')playEditorialReveal()},0)}
+window.addEventListener('hashchange',onNavigate);window.addEventListener('popstate',onNavigate);
+// In-site links change the view without a page load, whichever address the visitor arrived on.
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+ const r=routeFromHref(a.getAttribute('href'));if(r===null)return;
+ e.preventDefault();
+ const inPage=['contact','main-content'].includes(r);
+ const url=inPage?location.pathname+'#'+r:urlFor(r);
+ if(url!==location.pathname+location.hash)history.pushState(null,'',url);
+ onNavigate();
+});

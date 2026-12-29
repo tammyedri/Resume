@@ -143,6 +143,9 @@ What already worked: text contrast passes on the home page, a skip link and visi
 - All three LinkedIn recommendations are text; the original screenshot opens on demand.
 - Breakpoints went from 14 widths to 11. Reaching three needs a per-component redesign, so it stays open.
 - Fixed in passing: the home hero overflowed sideways between 621 and 750 px wide.
-- Not done: real per-project URLs, which need a build step or one HTML file per project.
+- Each project has a real address, `/work/<id>/`, with its own title, description and preview image.
+- Old `#project/...` links still open and rewrite themselves to the new address.
+- Unknown addresses show the site's own "page not found" view; a `sitemap.xml` lists every page.
+- The project pages are generated. After editing `index.html` or the project data, run `python3 _tools/build_pages.py`.
 
 Phases 0 and 1 change nothing a visitor would call design. Phase 6 changes two things a visitor can see: stray headings now match the rest of the type, and blue labels became burgundy. Phases 2 to 5 stay inside the current look.
