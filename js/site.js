@@ -1,7 +1,8 @@
 // Renders the portfolio from js/data.js. A project lives at /work/<id>/; every other view is a #hash on the root page.
 const D=window.PORTFOLIO_DATA,P=D.projects,CAT=D.categories,F=D.fields;
 const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Straight apostrophes inside words become typographic ones before the text is escaped.
+const esc=v=>String(v??'').replace(/(\w)'(?=\w)/g,'$1’').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=k=>D.photos[k]||'';
 const dims=k=>{const s=(D.imageSizes||{})[k];return s?` width="${s[0]}" height="${s[1]}"`:''};
 const bare=t=>String(t).replace(/\.$/,'');
@@ -12,7 +13,7 @@ function photo(key,alt,sizes,eager){
  const set=w?` srcset="assets/${esc(key)}-small.webp ${w[0]}w, ${esc(src(key))} ${w[1]}w" sizes="${esc(sizes)}"`:'';
  return `<img src="${esc(src(key))}"${dims(key)}${set} loading="${eager?'eager':'lazy'}" decoding="async" alt="${esc(alt)}">`;
 }
-const text=(sel,val)=>{const el=q(sel);if(el)el.textContent=val||''};
+const text=(sel,val)=>{const el=q(sel);if(el)el.textContent=String(val||'').replace(/(\w)'(?=\w)/g,'$1’')};
 
 // Category colours and tab labels. The keys are the categories in the data.
 const tabs=[['events','Events and activations'],['recruitment','Recruitment and employer brand'],['production','Photography and production'],['digital','Digital and content']];
